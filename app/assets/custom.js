@@ -3,12 +3,14 @@
  * Проверка наличия статических файлов в CI/CD
  */
 
+
+
 // Функция для форматирования чисел с разделителями
 function formatNumber(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-// Функция для обновления времени последнего обновления
+
 function updateLastUpdateTime() {
     const now = new Date();
     const timeString = now.toLocaleTimeString('ru-RU', {
