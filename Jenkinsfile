@@ -48,10 +48,10 @@ pipeline {
                 echo 'Проверка статических файлов (CSS/JS)...'
                 sh """
                     # Проверка наличия CSS файла
-                    docker run --rm ${APP_IMAGE}:${BUILD_NUMBER} sh -c "test -f assets/style.css && echo '✅ style.css найден' || (echo '❌ style.css НЕ НАЙДЕН' && exit 1)"
+                    docker run --rm ${APP_IMAGE}:${BUILD_NUMBER} sh -c "test -f app/assets/style.css && echo '✅ style.css найден' || (echo '❌ style.css НЕ НАЙДЕН' && exit 1)"
 
                     # Проверка наличия JS файла
-                    docker run --rm ${APP_IMAGE}:${BUILD_NUMBER} sh -c "test -f assets/custom.js && echo '✅ custom.js найден' || (echo '❌ custom.js НЕ НАЙДЕН' && exit 1)"
+                    docker run --rm ${APP_IMAGE}:${BUILD_NUMBER} sh -c "test -f app/assets/custom.js && echo '✅ custom.js найден' || (echo '❌ custom.js НЕ НАЙДЕН' && exit 1)"
 
                     # Проверка, что файлы не пустые
                     CSS_SIZE=\$(docker run --rm ${APP_IMAGE}:${BUILD_NUMBER} sh -c "wc -c < assets/style.css 2>/dev/null || echo 0")
